@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
-import { products } from "@/lib/products";
+import { getCatalogProducts } from "@/lib/catalog";
 import { featuredReviews } from "@/lib/review-data";
 import { absoluteSiteUrl, createPageMetadata, serializeJsonLd, siteUrl } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -12,7 +12,8 @@ export const metadata: Metadata = createPageMetadata(
   "Find your signature scent with East Privé. Shop four 100 ml Eau de Parfums with cash on delivery and delivery across Pakistan.",
 );
 
-export default function HomePage() {
+export default async function HomePage() {
+  const products = await getCatalogProducts();
   const structuredData = siteUrl ? [
     {
       "@context": "https://schema.org",

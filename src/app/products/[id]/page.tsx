@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProductDetailClient from "./product-detail-client";
-import { formatPrice, getProduct, products } from "@/lib/products";
+import { formatPrice } from "@/lib/products";
+import { getCatalogProduct } from "@/lib/catalog";
 import { absoluteSiteUrl, serializeJsonLd, siteUrl } from "@/lib/seo";
 
 type ProductPageProps = {
   params: Promise<{ id: string }>;
 };
 
-export function generateStaticParams() {
-  return products.map(({ id }) => ({ id }));
-}
-
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { id } = await params;
-  const product = getProduct(id);
+  const product = await getCatalogProduct(id);
   if (!product) return { title: "Fragrance not found", robots: { index: false, follow: false } };
 
   const title = `${product.name} Eau de Parfum 100 ml`;
@@ -46,7 +43,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
 export default async function ProductPage({ params }: ProductPageProps) {
   const { id } = await params;
-  const product = getProduct(id);
+  const product = await getCatalogProduct(id);
   if (!product) notFound();
 
   const productStructuredData = {

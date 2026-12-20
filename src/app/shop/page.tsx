@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ShopContent } from "@/components/shop-content";
+import { getCatalogProducts } from "@/lib/catalog";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata(
@@ -14,5 +15,6 @@ type ShopPageProps = {
 
 export default async function ShopPage({ searchParams }: ShopPageProps) {
   const { q = "" } = await searchParams;
-  return <ShopContent initialQuery={q} />;
+  const products = await getCatalogProducts();
+  return <ShopContent initialQuery={q} products={products} />;
 }

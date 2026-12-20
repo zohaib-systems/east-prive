@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
-import { products } from "@/lib/products";
+import { getCatalogProducts } from "@/lib/catalog";
 import { absoluteSiteUrl, siteUrl } from "@/lib/seo";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!siteUrl) return [];
+  const products = await getCatalogProducts();
 
   const publicPages: MetadataRoute.Sitemap = [
     { url: absoluteSiteUrl("/")!, changeFrequency: "weekly", priority: 1 },

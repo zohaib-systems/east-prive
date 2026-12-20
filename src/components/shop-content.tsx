@@ -2,11 +2,17 @@
 
 import { useMemo, useState } from "react";
 import { ProductCard } from "@/components/product-card";
-import { products } from "@/lib/products";
+import type { Product } from "@/lib/products";
 
 type Collection = "All" | "Everyday" | "Luxury";
 
-export function ShopContent({ initialQuery }: { initialQuery: string }) {
+export function ShopContent({
+  initialQuery,
+  products,
+}: {
+  initialQuery: string;
+  products: Product[];
+}) {
   const [query, setQuery] = useState(initialQuery);
   const [collection, setCollection] = useState<Collection>("All");
 
@@ -21,7 +27,7 @@ export function ShopContent({ initialQuery }: { initialQuery: string }) {
           .includes(normalizedQuery);
       return matchesCollection && matchesQuery;
     });
-  }, [collection, query]);
+  }, [collection, products, query]);
 
   return (
     <main id="main-content">
